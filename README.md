@@ -25,13 +25,13 @@ Found an herb you can't pick, a mineral vein you can't mine, or a locked treasur
 * **Safety First** // Stays quiet in dungeons, raids, and combat, and never clobbers what you're typing.
 * **Your Channel** // Drafts open in Local, Say, Yell, Party, or Guild, whichever you pick.
 
-> Sample Messages
+Sample Messages
 
-> **Vein You Can't Mine, Local:** Hey Miners! Rich Thorium Vein at 25, 54 in Eastern Plaguelands.
+**Vein You Can't Mine, Local:** Hey Miners! Rich Thorium Vein at 25, 54 in Eastern Plaguelands.
 
-> **Herb You Can't Pick, Local:** Hey Herbalists! Black Lotus at 62, 37 in Winterspring.
+**Herb You Can't Pick, Local:** Hey Herbalists! Black Lotus at 62, 37 in Winterspring.
 
-> **Chest You Can't Open, Local:** Hey Rogues! Solid Chest at 18, 39 in Tanaris.
+**Chest You Can't Open, Local:** Hey Rogues! Solid Chest at 18, 39 in Tanaris.
 
 ## Setup
 
@@ -43,31 +43,31 @@ Found an herb you can't pick, a mineral vein you can't mine, or a locked treasur
 
 ## Testing & Localization Status
 
-> 🟡 World of Warcraft // 12.1.7
->
-> 🟢 Mists of Pandaria Classic // 5.5.4
->
-> 🟢 Burning Crusade Anniversary // 2.5.6
->
-> 🟢 World of Warcraft: Forever // 1.60.1
->
-> 🟢 World of Warcraft: Season of Discovery // 1.15.9
->
-> 🟢 World of Warcraft: Classic // 1.15.9
->
-> **Available Locales** // enUS, deDE, esES, esMX, frFR, itIT, koKR, ptBR, ruRU, zhCN, zhTW
+🟡 World of Warcraft // 12.1.7
+
+🟢 Mists of Pandaria Classic // 5.5.4
+
+🟢 Burning Crusade Anniversary // 2.5.6
+
+🟢 World of Warcraft: Forever // 1.60.1
+
+🟢 World of Warcraft: Season of Discovery // 1.15.9
+
+🟢 World of Warcraft: Classic // 1.15.9
+
+**Available Locales** // enUS, deDE, esES, esMX, frFR, itIT, koKR, ptBR, ruRU, zhCN, zhTW
 
 ## Get Involved
 
-> ❤️ **You can help make this better!** Feedback, code contributions, testing, and localization assistance are always appreciated. If you'd like to get involved, please reach out.
->
-> * [GitHub](https://github.com/Gogo1951/Come-and-Get-It)
-> * [Discord](https://discord.gg/eh8hKq992Q)
+❤️ **You can help make this better!** Feedback, code contributions, testing, and localization assistance are always appreciated. If you'd like to get involved, please reach out.
+
+* [GitHub](https://github.com/Gogo1951/Come-and-Get-It)
+* [Discord](https://discord.gg/eh8hKq992Q)
 
 ## Related Add-ons
 
-> ### 🟢 Pairs With
->
-> * nevcairiel's [GatherMate2 Classic](https://www.curseforge.com/wow/addons/gathermate2-classic)
-> * Gogo1951's [Play It Forward](https://www.curseforge.com/wow/addons/play-it-forward)
-> * jnwhiteh's [TomTom](https://www.curseforge.com/wow/addons/tomtom)
+### 🟢 Pairs With
+
+* nevcairiel's [GatherMate2 Classic](https://www.curseforge.com/wow/addons/gathermate2-classic)
+* Gogo1951's [Play It Forward](https://www.curseforge.com/wow/addons/play-it-forward)
+* jnwhiteh's [TomTom](https://www.curseforge.com/wow/addons/tomtom)
