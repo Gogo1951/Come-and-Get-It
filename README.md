@@ -45,13 +45,13 @@ Found an herb you can't pick, a mineral vein you can't mine, or a locked treasur
 
 > 🟡 World of Warcraft // 12.1.7
 >
-> 🟡 Mists of Pandaria Classic // 5.5.4
+> 🟢 Mists of Pandaria Classic // 5.5.4
 >
 > 🟢 Burning Crusade Anniversary // 2.5.6
 >
 > 🟢 World of Warcraft: Forever // 1.60.1
 >
-> 🟡 World of Warcraft: Season of Discovery // 1.15.9
+> 🟢 World of Warcraft: Season of Discovery // 1.15.9
 >
 > 🟢 World of Warcraft: Classic // 1.15.9
 >
