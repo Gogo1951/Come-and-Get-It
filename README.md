@@ -19,6 +19,8 @@ Found an herb you can't pick, a mineral vein you can't mine, or a locked treasur
 
 ### Callouts
 
+<img width="800" alt="README-Infographic-Callouts" src="https://github.com/user-attachments/assets/b1dc50eb-9b3a-4791-8e95-b41977f93558" />
+
 * **Herbs, Ore, and Chests** // Calls out the herb you can't pick, the vein you can't mine, or the chest you can't open, to the Herbalists, Miners, or Rogues who can.
 * **Easy to Find** // Every callout carries the node, your coordinates, and the zone.
 * **You Hit Send** // Nothing goes out until you press Enter. Edit the draft or clear it first.
