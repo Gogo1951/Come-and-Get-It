@@ -4,9 +4,14 @@
 
 ## Exceptions
 
-None.
+### End of Support Notice at Every Login
 
-## Decisions
+- **Departs from:** WELCOME MESSAGE, only the welcome message and a login warning print at login.
+- **Instead:** An End of Support line prints at every login, right after the welcome, with no switch, even while the welcome message is off.
+- **Why:** Every player of a retired add-on needs to learn where its features live now.
 
-- The End of Support notice prints at every login, right after the welcome message, and has no toggle, so it shows even when the welcome message is off: every player should learn that Come & Get It now lives on inside Tracking Eye.
-- Ships Mists and Mainline TOCs alongside the three current targets, matching Tracking Eye's clients, so players on MoP Classic and Retail who find Come & Get It get pointed to Tracking Eye.
+### MoP Classic and Retail TOCs
+
+- **Departs from:** TOC FILE FORMAT → Flavor TOCs, extra TOCs only where the master list lists them.
+- **Instead:** Ships Mists and Mainline TOCs beside the three current targets.
+- **Why:** A retired add-on reaches every client its successor supports, so players there are pointed to it.

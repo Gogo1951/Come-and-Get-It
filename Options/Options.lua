@@ -19,13 +19,23 @@ function ns.RegisterOptionsPanels()
 	local mainPanel, mainCategoryID = AceConfigDialog:AddToBlizOptions(ns.OPTIONS_REGISTRY.General, L["ADDON_TITLE"])
 	ns.optionsFrames = { main = mainPanel, categoryID = mainCategoryID }
 
+	-- Registered as its builder function, so every repaint rebuilds the page from the current settings.
+	AceConfigRegistry:RegisterOptionsTable(ns.OPTIONS_REGISTRY.Callouts, ns.BuildCalloutsOptions)
+	AceConfigDialog:AddToBlizOptions(ns.OPTIONS_REGISTRY.Callouts, L["TAB_CALLOUTS"], L["ADDON_TITLE"])
+
 	-- AceDBOptions supplies its own localized name, so read it off the built table.
 	local profilesOptions = ns.BuildProfilesOptions()
 	AceConfigRegistry:RegisterOptionsTable(ns.OPTIONS_REGISTRY.Profiles, profilesOptions)
 	AceConfigDialog:AddToBlizOptions(ns.OPTIONS_REGISTRY.Profiles, profilesOptions.name, L["ADDON_TITLE"])
 
-	-- Registered last so it sits at the bottom; the parent reference must match the name above.
-	AceConfigRegistry:RegisterOptionsTable(ns.OPTIONS_REGISTRY.Diagnostics, ns.BuildDiagnosticsOptions())
+	AceConfigRegistry:RegisterOptionsTable(ns.OPTIONS_REGISTRY.FeedbackSupport, ns.BuildFeedbackSupportOptions())
+	AceConfigDialog:AddToBlizOptions(ns.OPTIONS_REGISTRY.FeedbackSupport, L["OPTIONS_FEEDBACK"], L["ADDON_TITLE"])
+
+	--[[
+        Registered last so it sits at the bottom; the parent reference must match the name above.
+        A builder function, so the tabs come and go with the enable toggle (see Diagnostics/Options-Diagnostics.lua).
+    ]]
+	AceConfigRegistry:RegisterOptionsTable(ns.OPTIONS_REGISTRY.Diagnostics, ns.BuildDiagnosticsOptions)
 	AceConfigDialog:AddToBlizOptions(ns.OPTIONS_REGISTRY.Diagnostics, ns.DiagnosticsStrings.TAB, L["ADDON_TITLE"])
 end
 
