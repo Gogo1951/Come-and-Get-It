@@ -45,7 +45,7 @@ Sample Messages
 
 ## Testing & Localization Status
 
-🟡 World of Warcraft // 12.1.7
+🟢 World of Warcraft // 12.1.7
 
 🟢 Mists of Pandaria Classic // 5.5.4
 
