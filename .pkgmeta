@@ -18,7 +18,7 @@ externals:
     url: https://repos.curseforge.com/wow/ace3/trunk/AceDBOptions-3.0/
 
 required-dependencies:
-  - tracking-eye-classic
+  - tracking-eye-revisited
 
 ignore:
   - .DS_Store

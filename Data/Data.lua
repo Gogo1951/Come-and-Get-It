@@ -23,17 +23,54 @@ ns.CHAT_MESSAGE_MAX_LENGTH = 255
 
 --[[
     Single source of truth for output channels: Core derives its key -> command
-    lookup and Options derives the dropdown from this one table, so the list, its
-    order, and the command mapping can't drift. Array order is dropdown order;
-    keys are saved to the DB and never localized. Adding a channel is one row
+    lookup and Options derives the dropdown and its Example line from this one
+    table, so the list, its order, and the command mapping can't drift. Array
+    order is dropdown order; keys are saved to the DB and never localized. Each
+    row also carries the client's chat type (its ChatTypeInfo color), the
+    GlobalStrings name of its line prefix (none for a numbered channel, whose
+    prefix names the channel), and a fallback color. Adding a channel is one row
     here plus its OPTIONS_OUTPUT_* locale string.
 ]]
 ns.OUTPUT_CHANNELS = {
-	{ key = "channel1", command = "/1", labelKey = "OPTIONS_OUTPUT_CHANNEL1" },
-	{ key = "say", command = "/say", labelKey = "OPTIONS_OUTPUT_SAY" },
-	{ key = "yell", command = "/yell", labelKey = "OPTIONS_OUTPUT_YELL" },
-	{ key = "party", command = "/party", labelKey = "OPTIONS_OUTPUT_PARTY" },
-	{ key = "guild", command = "/guild", labelKey = "OPTIONS_OUTPUT_GUILD" },
+	{
+		key = "channel1",
+		command = "/1",
+		labelKey = "OPTIONS_OUTPUT_CHANNEL1",
+		chatType = "CHANNEL1",
+		color = "FFC0C0",
+	},
+	{
+		key = "say",
+		command = "/say",
+		labelKey = "OPTIONS_OUTPUT_SAY",
+		chatType = "SAY",
+		prefix = "CHAT_SAY_GET",
+		color = "FFFFFF",
+	},
+	{
+		key = "yell",
+		command = "/yell",
+		labelKey = "OPTIONS_OUTPUT_YELL",
+		chatType = "YELL",
+		prefix = "CHAT_YELL_GET",
+		color = "FF4040",
+	},
+	{
+		key = "party",
+		command = "/party",
+		labelKey = "OPTIONS_OUTPUT_PARTY",
+		chatType = "PARTY",
+		prefix = "CHAT_PARTY_GET",
+		color = "AAAAFF",
+	},
+	{
+		key = "guild",
+		command = "/guild",
+		labelKey = "OPTIONS_OUTPUT_GUILD",
+		chatType = "GUILD",
+		prefix = "CHAT_GUILD_GET",
+		color = "40FF40",
+	},
 }
 
 -- Fallback when ns.db.profile.defaultOutput is unset or holds a stale key.
@@ -43,10 +80,19 @@ ns.DEFAULT_OUTPUT_CHANNEL = "channel1"
 -- URLs
 --------------------------------------------------------------------------------
 
-ns.URL_CURSEFORGE = "https://www.curseforge.com/wow/addons/come-get-it"
-ns.URL_GITHUB = "https://github.com/Gogo1951/Come-and-Get-It"
-ns.URL_DISCORD = "https://discord.gg/eh8hKq992Q"
-ns.URL_WAGO = "https://addons.wago.io/addons/come-and-get-it"
+ns.LINKS = {
+	CURSEFORGE = "https://www.curseforge.com/wow/addons/come-get-it",
+	GITHUB = "https://github.com/Gogo1951/Come-and-Get-It",
+	DISCORD = "https://discord.gg/eh8hKq992Q",
+	WAGO = "https://addons.wago.io/addons/come-and-get-it",
+}
+
+-- The add-on Come & Get It's final release points players to (Handover-Kit's PointTo).
+ns.HANDOVER_TARGET = {
+	folder = "TrackingEye",
+	title = "Tracking Eye",
+	url = "https://www.curseforge.com/wow/addons/tracking-eye-revisited",
+}
 
 --------------------------------------------------------------------------------
 -- Options Registry
@@ -55,7 +101,9 @@ ns.URL_WAGO = "https://addons.wago.io/addons/come-and-get-it"
 -- Stable AceConfig registry names; referenced by NotifyChange, never built inline or localized.
 ns.OPTIONS_REGISTRY = {
 	General = ADDON_NAME,
+	Callouts = ADDON_NAME .. "_Callouts",
 	Profiles = ADDON_NAME .. "_Profiles",
+	FeedbackSupport = ADDON_NAME .. "_FeedbackSupport",
 	Diagnostics = ADDON_NAME .. "_Diagnostics",
 }
 

@@ -8,6 +8,7 @@ end
 --------------------------------------------------------------------------------
 
 L["ADDON_TITLE"] = "Come & Get It"
+L["ADDON_SHORT_NAME"] = "Come & Get It"
 
 --------------------------------------------------------------------------------
 -- Skill Names
@@ -17,7 +18,9 @@ L["ADDON_TITLE"] = "Come & Get It"
     Not display copy. MATCH_* must equal the profession skill names exactly as
     the game client displays them in this language: they are substring-matched
     against the client's error text, so a loose or stylized translation silently
-    stops the add-on from detecting anything at all.
+    stops the add-on from detecting herbs and ore at all. Where this language's
+    clients disagree on a name, list every one, separated by semicolons with no
+    space on either side: a space there becomes part of the name.
 ]]
 
 L["MATCH_HERB"] = "Травничество"
@@ -54,16 +57,32 @@ L["MSG_FORMAT_MINE"] = "Эй, Рудокопы! %s (%s, %s) в %s."
 --------------------------------------------------------------------------------
 
 L["CHAT_LOADED"] =
-	"Версия %s. Настройки (включая возможность отключить это сообщение) находятся в меню Настройки > Модификации > Come & Get It. Нравится аддон? Расскажите другу! (="
+	"Версия %s. Настройки (включая возможность отключить это сообщение) находятся в меню Настройки > Модификации > Come & Get It. Нравится этот аддон? Расскажите другу, добавьте его в избранное на CurseForge или поставьте ему звезду на GitHub. (="
 
 L["CHAT_END_OF_SUPPORT"] =
-	"Поддержка прекращена: этот аддон теперь входит в состав Tracking Eye, и это его последняя версия. Установите Tracking Eye, чтобы и дальше получать обновления, после чего Come & Get It можно удалить."
+	"Поддержка прекращена. Этот аддон теперь входит в состав Tracking Eye, и это его последняя версия. Установите Tracking Eye, чтобы и дальше получать обновления, после чего Come & Get It можно удалить."
 
 L["CHAT_TOO_LONG"] =
 	"Этот черновик занимает %d байт и превышает лимит чата в %d байт. Сократите его перед отправкой."
 
 L["CHAT_OPTIONS_IN_COMBAT"] =
 	"В целях безопасности окно настроек нельзя открыть во время боя."
+
+--------------------------------------------------------------------------------
+-- Handover
+--------------------------------------------------------------------------------
+
+L["HANDOVER_TAKEN_OVER"] =
+	"{old} теперь входит в состав {new}. Все ваши настройки перенесены, а {old} отключён."
+L["HANDOVER_DISABLED_AGAIN"] =
+	"{old} теперь входит в состав {new}, поэтому он снова отключён."
+L["HANDOVER_RELOAD"] = "Перезагрузить интерфейс сейчас, чтобы завершить?"
+L["HANDOVER_RELOAD_NOW"] = "Перезагрузить сейчас"
+L["HANDOVER_LATER"] = "Позже"
+L["HANDOVER_INSTALL"] =
+	"{old} теперь входит в состав {new}. Установите {new}, чтобы и дальше получать обновления."
+L["HANDOVER_COPY_HINT"] = "Нажмите {keys}, чтобы скопировать ссылку."
+L["HANDOVER_OKAY"] = "ОК"
 
 --------------------------------------------------------------------------------
 -- Options Panel
@@ -80,10 +99,17 @@ L["OPTIONS_COMMANDS_HEADER"] = "/Команды"
 L["OPTIONS_COMMAND"] = "/cgi"
 L["OPTIONS_COMMAND_DESCRIPTION"] = "Открывает окно настроек этого аддона."
 
-L["OPTIONS_OUTPUT_HEADER"] = "Вывод"
+L["TAB_CALLOUTS"] = "Оповещения"
+L["OPTIONS_CALLOUTS_DESCRIPTION"] =
+	"Когда вы щелкаете правой кнопкой мыши по тому, что не можете собрать или открыть, Come & Get It вставляет оповещение в строку чата, готовое к отправке."
+
 L["OPTIONS_OUTPUT_NAME"] = "Вывод по умолчанию"
 L["OPTIONS_OUTPUT_DESCRIPTION"] =
-	"Выбирает канал чата, в котором откроется ваш черновик; Локальный (/1) охватывает всю зону, но только игроков на вашем текущем слое."
+	"Выбирает канал чата, в котором откроется ваш черновик."
+L["OPTIONS_OUTPUT_HELPER"] =
+	"Локальный (/1) охватывает всю зону, но только игроков на вашем текущем слое."
+
+L["SAMPLE_EXAMPLE"] = "Пример"
 
 L["OPTIONS_OUTPUT_CHANNEL1"] = "Локальный (/1)"
 L["OPTIONS_OUTPUT_SAY"] = "Сказать"
@@ -91,10 +117,28 @@ L["OPTIONS_OUTPUT_YELL"] = "Кричать"
 L["OPTIONS_OUTPUT_PARTY"] = "Группа"
 L["OPTIONS_OUTPUT_GUILD"] = "Гильдия"
 
-L["FEEDBACK_HEADER"] = "Обратная связь и поддержка"
-L["FEEDBACK_CURSEFORGE"] = "CurseForge"
-L["FEEDBACK_GITHUB"] = "GitHub"
-L["FEEDBACK_DISCORD"] = "Discord"
-L["FEEDBACK_WAGO"] = "Wago"
+L["OPTIONS_LEVEL_UP_TITLE"] = "Помогите Come & Get It повысить уровень"
+L["OPTIONS_LEVEL_UP_INTRO"] =
+	"Этот аддон создан игроками, которые любят эту игру и хотят сделать ее как можно интереснее для всех. Мы никогда не будем просить пожертвований. Настоящее удовлетворение приносит знание того, что наша работа делает игру для вас немного лучше. Если это так, нам будет очень приятно об этом узнать!"
+L["OPTIONS_LEVEL_UP_WAYS"] =
+	"Вот несколько способов помочь нам охватить больше игроков."
+L["OPTIONS_LEVEL_UP_FEEDBACK"] =
+	"• Поделитесь отзывом: нашли ошибку или есть идея? Сообщите нам в Discord. Ваши отзывы помогают нам улучшать аддон, а пул-реквесты всегда приветствуются."
+L["OPTIONS_LEVEL_UP_FRIEND"] =
+	"• Расскажите другу: знаете кого-то, кому может понравиться этот аддон? Расскажите об этом. Сарафанное радио помогает большему числу игроков находить отличные аддоны."
+L["OPTIONS_LEVEL_UP_CURSEFORGE"] =
+	"• Добавьте в избранное на CurseForge: откройте ссылку на CurseForge ниже, войдите в аккаунт и нажмите на звездочку под кнопкой Download. Избранное помогает большему числу игроков находить аддон."
+L["OPTIONS_LEVEL_UP_GITHUB"] =
+	"• Поставьте звезду на GitHub: откройте ссылку на GitHub ниже, войдите в аккаунт и нажмите Star в правом верхнем углу. Звезды помогают проекту получить доступ к большему числу бесплатных инструментов для разработчиков."
+L["OPTIONS_LEVEL_UP_THANKS"] = "Спасибо, что выбрали Come & Get It!"
+
+L["OPTIONS_FEEDBACK"] = "Обратная связь и поддержка"
+L["OPTIONS_FEEDBACK_LINKS_HEADER"] = "Ссылки для обратной связи и поддержки"
+L["OPTIONS_CURSEFORGE"] = "CurseForge"
+L["OPTIONS_GITHUB"] = "GitHub"
+L["OPTIONS_DISCORD"] = "Discord"
+L["OPTIONS_WAGO"] = "Wago"
+L["OPTIONS_COPY_LINK"] =
+	"Чтобы скопировать ссылку, щелкните по ее полю, затем нажмите Ctrl+A и Ctrl+C."
 
 L["OPTIONS_VERSION"] = "Версия %s"
